@@ -32,7 +32,7 @@ class PeerError(Exception):
 
 class PeerConnection:
     def __init__(self, host, port, my_peer_id, token, max_payload, connect_timeout, request_timeout,
-                 remote_id="?", logger=None):
+                 remote_id="?", logger=None, ssl_context=None):
         self.remote_id = remote_id
         self.max_payload = max_payload
         self.log = logger
@@ -43,6 +43,8 @@ class PeerConnection:
 
         self._sock = socket.create_connection((host, port), timeout=connect_timeout)
         try:
+            if ssl_context is not None:
+                self._sock = ssl_context.wrap_socket(self._sock)  # bắt tay TLS trước HELLO
             self._sock.settimeout(request_timeout)
             P.send_msg(self._sock, {"type": P.HELLO, "peer_id": my_peer_id, "token": token})
             resp, _ = P.recv_msg(self._sock, max_payload=0)

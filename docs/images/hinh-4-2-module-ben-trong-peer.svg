@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1150" viewBox="0 0 1600 1150">
+  <defs>
+    <style>.title{font:700 38px 'Segoe UI',Arial;fill:#102a43}.head{font:700 25px 'Segoe UI',Arial;fill:#102a43}.text{font:600 20px 'Segoe UI',Arial;fill:#243b53}.small{font:18px 'Segoe UI',Arial;fill:#486581}.box{fill:#edf7ff;stroke:#2374ab;stroke-width:3}.core{fill:#fff7e6;stroke:#e07a12;stroke-width:4}.store{fill:#f0fff4;stroke:#2f855a;stroke-width:3}.security{fill:#f5f3ff;stroke:#7457c5;stroke-width:3}.outer{fill:#fff;stroke:#0b5e8e;stroke-width:5}.flow{stroke:#486581;stroke-width:3;fill:none}</style>
+    <marker id="a" markerWidth="11" markerHeight="11" refX="10" refY="4" orient="auto"><path d="M0,0 L11,4 L0,8 Z" fill="#486581"/></marker>
+  </defs>
+  <rect width="1600" height="1150" fill="#fff"/><text x="800" y="60" text-anchor="middle" class="title">HÌNH 4.2 – CÁC MODULE BÊN TRONG PEER</text>
+  <rect x="105" y="105" width="1390" height="950" rx="30" class="outer"/><text x="800" y="150" text-anchor="middle" class="head">PEER NODE</text>
+
+  <rect x="580" y="205" width="440" height="130" rx="24" class="core"/><text x="800" y="255" text-anchor="middle" class="head">PeerNode – Bộ điều phối</text><text x="800" y="292" text-anchor="middle" class="small">Khởi động · seed/download · heartbeat · announce · shutdown</text>
+
+  <rect x="160" y="420" width="340" height="145" rx="22" class="box"/><text x="330" y="465" text-anchor="middle" class="head">TrackerClient</text><text x="330" y="505" text-anchor="middle" class="small">Register · heartbeat · announce</text><text x="330" y="535" text-anchor="middle" class="small">Failover giữa nhiều tracker</text>
+  <rect x="630" y="420" width="340" height="145" rx="22" class="box"/><text x="800" y="465" text-anchor="middle" class="head">Downloader</text><text x="800" y="505" text-anchor="middle" class="small">Rarest-first · worker pool · retry</text><text x="800" y="535" text-anchor="middle" class="small">Hash check · chuyển nguồn</text>
+  <rect x="1100" y="420" width="340" height="145" rx="22" class="box"/><text x="1270" y="465" text-anchor="middle" class="head">Uploader</text><text x="1270" y="505" text-anchor="middle" class="small">TCP server · phục vụ chunk</text><text x="1270" y="535" text-anchor="middle" class="small">Upload khi đang download</text>
+
+  <rect x="395" y="675" width="360" height="145" rx="22" class="box"/><text x="575" y="720" text-anchor="middle" class="head">ConnectionManager</text><text x="575" y="760" text-anchor="middle" class="small">Kết nối lâu dài · pipeline</text><text x="575" y="790" text-anchor="middle" class="small">request_id · pending requests</text>
+  <rect x="845" y="675" width="360" height="145" rx="22" class="store"/><text x="1025" y="720" text-anchor="middle" class="head">ChunkStore</text><text x="1025" y="760" text-anchor="middle" class="small">Lưu chunk · resume · ghép tệp</text><text x="1025" y="790" text-anchor="middle" class="small">Kiểm tra SHA-256 toàn tệp</text>
+
+  <rect x="220" y="910" width="330" height="90" rx="20" class="security"/><text x="385" y="950" text-anchor="middle" class="text">Protocol / Metadata</text><text x="385" y="978" text-anchor="middle" class="small">Frame TCP · chunk hash</text>
+  <rect x="635" y="910" width="330" height="90" rx="20" class="security"/><text x="800" y="950" text-anchor="middle" class="text">Auth / TLS</text><text x="800" y="978" text-anchor="middle" class="small">Token · HMAC · mTLS</text>
+  <rect x="1050" y="910" width="330" height="90" rx="20" class="security"/><text x="1215" y="950" text-anchor="middle" class="text">Config / Logging</text><text x="1215" y="978" text-anchor="middle" class="small">Cấu hình · structured event</text>
+
+  <path d="M680 335L385 415M800 335V415M920 335L1215 415" class="flow" marker-end="url(#a)"/>
+  <path d="M700 565L610 670M900 565L990 670M1140 565L1080 670" class="flow" marker-end="url(#a)"/>
+  <path d="M500 492H625" class="flow" marker-end="url(#a)"/><path d="M970 492H1095" class="flow" marker-end="url(#a)"/>
+  <path d="M575 820V880H385V905M800 565V905M1025 820V880H1215V905" class="flow" marker-end="url(#a)"/>
+  <text x="800" y="1095" text-anchor="middle" class="small">PeerNode phối hợp control plane, tải/đẩy dữ liệu, lưu trữ và các dịch vụ dùng chung.</text>
+</svg>

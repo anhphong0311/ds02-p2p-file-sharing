@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1750" viewBox="0 0 1500 1750">
+  <defs>
+    <style>.title{font:700 36px 'Segoe UI',Arial;fill:#102a43}.text{font:600 21px 'Segoe UI',Arial;fill:#102a43}.small{font:18px 'Segoe UI',Arial;fill:#486581}.action{fill:#edf7ff;stroke:#2374ab;stroke-width:3}.decision{fill:#fff7e6;stroke:#e07a12;stroke-width:3}.error{fill:#fff1f2;stroke:#c53030;stroke-width:3}.ok{fill:#f0fff4;stroke:#2f855a;stroke-width:3}.flow{stroke:#334e68;stroke-width:3;fill:none}</style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 Z" fill="#334e68"/></marker>
+  </defs>
+  <rect width="1500" height="1750" fill="#fff"/><text x="750" y="55" text-anchor="middle" class="title">HÌNH 3.3 – QUY TRÌNH XỬ LÝ LỖI VÀ CHUYỂN NGUỒN</text>
+  <circle cx="750" cy="105" r="24" fill="#102a43"/><path d="M750 129V165" class="flow" marker-end="url(#a)"/>
+  <rect x="485" y="170" width="530" height="70" rx="22" class="action"/><text x="750" y="214" text-anchor="middle" class="text">Yêu cầu chunk từ peerA</text>
+  <path d="M750 240V280" class="flow" marker-end="url(#a)"/>
+  <polygon points="750,285 950,375 750,465 550,375" class="decision"/><text x="750" y="368" text-anchor="middle" class="text"><tspan x="750">Kết nối và nhận</tspan><tspan x="750" dy="28">dữ liệu thành công?</tspan></text>
+
+  <!-- success branch -->
+  <path d="M950 375H1120V455" class="flow" marker-end="url(#a)"/><text x="1010" y="355" class="small">Có</text>
+  <polygon points="1120,460 1300,540 1120,620 940,540" class="decision"/><text x="1120" y="548" text-anchor="middle" class="text">Hash hợp lệ?</text>
+  <path d="M1120 620V680" class="flow" marker-end="url(#a)"/><text x="1145" y="655" class="small">Có</text>
+  <rect x="910" y="685" width="420" height="70" rx="22" class="ok"/><text x="1120" y="729" text-anchor="middle" class="text">Lưu chunk và tiếp tục tải</text>
+
+  <!-- hash error -->
+  <path d="M940 540H775V680" class="flow" marker-end="url(#a)"/><text x="835" y="520" class="small">Không</text>
+  <rect x="545" y="685" width="460" height="80" rx="22" class="error"/><text x="775" y="718" text-anchor="middle" class="text"><tspan x="775">CHUNK_REJECTED</tspan><tspan x="775" dy="28">Tăng số lỗi của peerA</tspan></text>
+  <path d="M775 765V810" class="flow" marker-end="url(#a)"/>
+  <polygon points="775,815 955,895 775,975 595,895" class="decision"/><text x="775" y="888" text-anchor="middle" class="text"><tspan x="775">Quá ngưỡng</tspan><tspan x="775" dy="28">chunk hỏng?</tspan></text>
+  <path d="M955 895H1160V970" class="flow" marker-end="url(#a)"/><text x="1015" y="875" class="small">Có</text>
+  <rect x="990" y="975" width="340" height="70" rx="22" class="error"/><text x="1160" y="1019" text-anchor="middle" class="text">PEER_BANNED peerA</text>
+  <path d="M775 975V1080" class="flow" marker-end="url(#a)"/><text x="800" y="1015" class="small">Không</text>
+
+  <!-- connection error -->
+  <path d="M550 375H310V500" class="flow" marker-end="url(#a)"/><text x="440" y="355" class="small">Không</text>
+  <rect x="95" y="505" width="430" height="80" rx="22" class="error"/><text x="310" y="538" text-anchor="middle" class="text"><tspan x="310">CHUNK_FAILED</tspan><tspan x="310" dy="28">Đóng kết nối lỗi</tspan></text>
+  <path d="M310 585V1080H545" class="flow" marker-end="url(#a)"/>
+  <path d="M1160 1045V1115H1005" class="flow" marker-end="url(#a)"/>
+  <rect x="545" y="1085" width="460" height="70" rx="22" class="action"/><text x="775" y="1129" text-anchor="middle" class="text">Đưa chunk trở lại hàng đợi</text>
+  <path d="M775 1155V1200" class="flow" marker-end="url(#a)"/>
+  <polygon points="775,1205 955,1285 775,1365 595,1285" class="decision"/><text x="775" y="1293" text-anchor="middle" class="text">Còn nguồn khác?</text>
+  <path d="M955 1285H1140V1360" class="flow" marker-end="url(#a)"/><text x="1015" y="1265" class="small">Có</text>
+  <rect x="970" y="1365" width="340" height="70" rx="22" class="ok"/><text x="1140" y="1409" text-anchor="middle" class="text">Chọn peerB và tải lại</text>
+  <path d="M595 1285H350V1360" class="flow" marker-end="url(#a)"/><text x="480" y="1265" class="small">Không</text>
+  <rect x="130" y="1365" width="440" height="70" rx="22" class="action"/><text x="350" y="1409" text-anchor="middle" class="text">Cập nhật nguồn từ tracker</text>
+  <path d="M350 1435V1480" class="flow" marker-end="url(#a)"/>
+  <polygon points="350,1485 510,1555 350,1625 190,1555" class="decision"/><text x="350" y="1563" text-anchor="middle" class="text">Có nguồn mới?</text>
+  <path d="M510 1555H1140V1440" class="flow" marker-end="url(#a)"/><text x="750" y="1535" class="small">Có</text>
+  <path d="M350 1625V1660" class="flow" marker-end="url(#a)"/><text x="375" y="1650" class="small">Không</text>
+  <rect x="155" y="1665" width="390" height="60" rx="20" class="error"/><text x="350" y="1704" text-anchor="middle" class="text">Timeout → DOWNLOAD_FAILED</text>
+  <path d="M1330 720H1400V1695H780" class="flow" marker-end="url(#a)"/>
+  <path d="M1140 1435V1695H780" class="flow" marker-end="url(#a)"/>
+  <path d="M545 1695H720" class="flow" marker-end="url(#a)"/>
+  <circle cx="750" cy="1695" r="24" fill="#fff" stroke="#102a43" stroke-width="4"/><circle cx="750" cy="1695" r="15" fill="#102a43"/>
+</svg>

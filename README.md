@@ -16,6 +16,10 @@ File được chia thành các chunk có hash SHA-256 và được tải **song 
 - **Resume** sau khi tắt chương trình. **Tracker restart** thì peer tự đăng ký lại
 - Heartbeat, phát hiện peer offline
 - Bảo mật: join key, token HMAC, chống mạo danh Peer ID, kiểm tra input, giới hạn kích thước, bí mật đặt trong `.env`
+- **Nâng cao**:
+  - **Kết nối TCP lâu dài + pipeline**: mỗi peer nguồn chỉ dùng 1 kết nối, tải nhanh hơn 2–2,9 lần
+  - **Nhân bản tracker**: chạy ≥2 tracker, một tracker chết thì peer tự chuyển sang tracker còn lại
+  - **TLS hai chiều**: mã hóa cả kết nối peer–peer và peer–tracker, chỉ máy có chứng chỉ của CA nhóm mới kết nối được
 
 Chi tiết thiết kế: [docs/design.md](docs/design.md). Kiểm thử: [docs/test-plan.md](docs/test-plan.md). Kịch bản demo: [docs/demo-script.md](docs/demo-script.md).
 
@@ -33,7 +37,7 @@ Chi tiết thiết kế: [docs/design.md](docs/design.md). Kiểm thử: [docs/t
 ## Cấu trúc thư mục
 
 ```
-src/common/    protocol, metadata, auth (token), config, log
+src/common/    protocol, metadata, auth (token), tls, config, log
 src/tracker/   tracker server + trạng thái
 src/peer/      storage, uploader, downloader, node, CLI (main.py)
 tests/         unit test + test tích hợp nhiều tiến trình
@@ -80,7 +84,25 @@ python -m src.peer.main --peer-id peerB --port 7002 serve         # seed lại n
 
 **Chạy trên nhiều máy (LAN/Internet):** đặt `TRACKER_URL=http://<IP-tracker>:8000` trong `.env` của mỗi máy, thêm `--advertise-host <IP-của-máy-đó>` khi chạy peer, và mở cổng 8000 (tracker) cùng cổng upload của peer trên firewall.
 
-**Script demo trên Windows:** `powershell -ExecutionPolicy Bypass -File scripts\demo_local.ps1` mở sẵn 4 cửa sổ. Chèn lỗi bằng `scripts\fault_inject.ps1 kill-peerA | bad-seeder | late-leecher`.
+**Nhiều tracker nhân bản:** chạy thêm `python -m src.tracker.server --port 8001 --node-id tracker2`, rồi đặt `TRACKER_URL=http://127.0.0.1:8000,http://127.0.0.1:8001` cho mọi peer. Mọi tracker phải dùng cùng `TRACKER_SECRET` và `JOIN_KEY`.
+
+**Bật TLS:**
+```bash
+python scripts/gen_certs.py
+```
+Lệnh trên tạo `certs/ca.crt`, `certs/node.crt` và `certs/node.key` (cần `openssl`, có sẵn trong Git for Windows). Sau đó đặt `TLS_ENABLED=1` và đổi `TRACKER_URL` sang `https://...`. Chép thư mục `certs/` sang mọi máy. **Không commit `certs/`.**
+
+**Script demo trên Windows:**
+```bash
+powershell -ExecutionPolicy Bypass -File scripts\demo_local.ps1 -TwoTrackers -Tls
+```
+Script mở sẵn mỗi node một cửa sổ. Chèn lỗi bằng `scripts\fault_inject.ps1 <kill-peerA | bad-seeder | late-leecher | kill-tracker | start-tracker | restart-peerC>`.
+
+**Dashboard web demo trên Windows:**
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\web_demo.ps1
+```
+Mở `http://127.0.0.1:8088` để khởi động cụm, theo dõi tiến độ chunk, trạng thái node, SHA-256, log trực tiếp và chạy các kịch bản lỗi. Dashboard chỉ là lớp điều khiển local; dữ liệu file vẫn truyền trực tiếp giữa các peer, không đi qua tracker hay web server.
 
 **Tham số chèn lỗi của peer:**
 
@@ -96,6 +118,7 @@ python -m src.peer.main --peer-id peerB --port 7002 serve         # seed lại n
 docker compose -f deploy/docker-compose.yml --env-file .env up --build
 docker compose -f deploy/docker-compose.yml logs -f leecher
 docker compose -f deploy/docker-compose.yml stop seeder1                      # demo mất nguồn
+docker compose -f deploy/docker-compose.yml stop tracker                      # demo tracker chết -> tracker2
 docker compose -f deploy/docker-compose.yml --env-file .env --profile extra up leecher2
 docker compose -f deploy/docker-compose.yml down -v
 ```
@@ -103,7 +126,8 @@ docker compose -f deploy/docker-compose.yml down -v
 ## Kiểm thử
 
 ```bash
-python -m pytest                                   # 36 test: chức năng, đồng thời, lỗi/phục hồi, bảo mật
+python -m pytest                                   # 46 test: chức năng, đồng thời, lỗi/phục hồi, bảo mật
+python scripts/bench_pipeline.py --mb 16          # benchmark kết nối lâu dài + pipeline
 python scripts/benchmark.py --mb 4 --delay 0.03    # thí nghiệm hiệu năng
 ```
 
@@ -120,7 +144,7 @@ Các sự kiện chính:
 | Nơi | Sự kiện |
 |---|---|
 | Tracker | `PEER_REGISTERED`, `PEER_EXPIRED`, `FILE_REGISTERED`, `ANNOUNCE`, `ANNOUNCE_STALE`, `REGISTER_REJECTED` |
-| Peer | `CHUNK_OK`, `CHUNK_SENT`, `CHUNK_FAILED`, `CHUNK_REJECTED`, `PEER_BANNED`, `PEER_BUSY`, `DOWNLOAD_COMPLETE`, `STORE_RESUMED`, `TRACKER_DOWN`, `UPLOAD_AUTH_FAILED` |
+| Peer | `CHUNK_OK`, `CHUNK_SENT`, `CHUNK_FAILED`, `CHUNK_REJECTED`, `PEER_BANNED`, `PEER_BUSY`, `DOWNLOAD_COMPLETE`, `STORE_RESUMED`, `TRACKER_DOWN`, `TRACKER_FAILOVER`, `TRACKER_BACK`, `CONN_OPEN`, `UPLOAD_AUTH_FAILED`, `UPLOAD_TLS_FAILED` |
 
 ## Kịch bản demo bắt buộc
 

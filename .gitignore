@@ -5,7 +5,15 @@ __pycache__/
 data/
 logs/
 downloads/
+web_uploads/
 samples/
 .demo_pids
 *.part
 *.tmp
+certs/
+.demo_env.ps1
+.codex_work/
+handoff/
+report_assets/
+docs/SO_TAY_*.docx
+docs/TAI_LIEU_*.docx

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+  <defs>
+    <style>
+      .title{font:700 38px 'Segoe UI',Arial;fill:#102a43}.label{font:600 22px 'Segoe UI',Arial;fill:#102a43}.small{font:18px 'Segoe UI',Arial;fill:#334e68}.uc{fill:#f4f9ff;stroke:#2374ab;stroke-width:3}.actor{stroke:#102a43;stroke-width:4;fill:none;stroke-linecap:round}.line{stroke:#486581;stroke-width:2.5;fill:none}.include{font:italic 17px 'Segoe UI',Arial;fill:#627d98}.system{fill:#fff;stroke:#0b5e8e;stroke-width:4}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 Z" fill="#486581"/></marker>
+  </defs>
+  <rect width="1600" height="1050" fill="#ffffff"/>
+  <text x="800" y="60" text-anchor="middle" class="title">HÌNH 3.1 – BIỂU ĐỒ TÁC NHÂN VÀ USE CASE TỔNG QUÁT</text>
+  <rect x="295" y="105" width="1010" height="880" rx="24" class="system"/>
+  <text x="800" y="145" text-anchor="middle" class="label">Hệ thống chia sẻ tệp P2P DS02</text>
+
+  <!-- Actors -->
+  <g transform="translate(125 270)"><circle cx="0" cy="0" r="34" class="actor"/><path d="M0 34V135M-58 72H58M0 135L-50 210M0 135L50 210" class="actor"/><text x="0" y="250" text-anchor="middle" class="label">Người dùng</text></g>
+  <g transform="translate(1470 310)"><circle cx="0" cy="0" r="34" class="actor"/><path d="M0 34V135M-58 72H58M0 135L-50 210M0 135L50 210" class="actor"/><text x="0" y="250" text-anchor="middle" class="label">Peer khác</text></g>
+  <g transform="translate(125 735)"><circle cx="0" cy="0" r="34" class="actor"/><path d="M0 34V135M-58 72H58M0 135L-50 210M0 135L50 210" class="actor"/><text x="0" y="250" text-anchor="middle" class="label">Quản trị viên</text></g>
+
+  <!-- Use cases -->
+  <ellipse cx="510" cy="245" rx="160" ry="52" class="uc"/><text x="510" y="253" text-anchor="middle" class="label">Chia sẻ tệp</text>
+  <ellipse cx="510" cy="380" rx="160" ry="52" class="uc"/><text x="510" y="388" text-anchor="middle" class="label">Tìm kiếm tệp</text>
+  <ellipse cx="510" cy="515" rx="160" ry="52" class="uc"/><text x="510" y="523" text-anchor="middle" class="label">Tải tệp</text>
+  <ellipse cx="510" cy="650" rx="160" ry="52" class="uc"/><text x="510" y="658" text-anchor="middle" class="label">Xem tiến độ</text>
+  <ellipse cx="510" cy="785" rx="180" ry="52" class="uc"/><text x="510" y="793" text-anchor="middle" class="label">Theo dõi hệ thống</text>
+
+  <ellipse cx="895" cy="225" rx="190" ry="52" class="uc"/><text x="895" y="233" text-anchor="middle" class="label">Tạo metadata</text>
+  <ellipse cx="1060" cy="350" rx="190" ry="52" class="uc"/><text x="1060" y="358" text-anchor="middle" class="label">Đăng ký / heartbeat</text>
+  <ellipse cx="955" cy="490" rx="205" ry="52" class="uc"/><text x="955" y="498" text-anchor="middle" class="label">Truy vấn danh sách nguồn</text>
+  <ellipse cx="1035" cy="625" rx="190" ry="52" class="uc"/><text x="1035" y="633" text-anchor="middle" class="label">Truyền chunk</text>
+  <ellipse cx="910" cy="760" rx="205" ry="52" class="uc"/><text x="910" y="768" text-anchor="middle" class="label">Kiểm tra hash và ghép tệp</text>
+  <ellipse cx="1040" cy="890" rx="205" ry="52" class="uc"/><text x="1040" y="898" text-anchor="middle" class="label">Chuyển nguồn / resume</text>
+
+  <!-- Associations -->
+  <path d="M180 310L355 255M180 345L355 375M180 380L355 500M180 420L355 635" class="line"/>
+  <path d="M180 820L335 785" class="line"/>
+  <path d="M1410 350L1248 350M1410 400L1215 610M1410 450L1225 875" class="line"/>
+
+  <!-- Includes -->
+  <path d="M670 245L705 230" class="line" stroke-dasharray="9 7" marker-end="url(#arrow)"/><text x="685" y="205" class="include">«include»</text>
+  <path d="M670 505L760 495" class="line" stroke-dasharray="9 7" marker-end="url(#arrow)"/><text x="695" y="470" class="include">«include»</text>
+  <path d="M650 535L865 605" class="line" stroke-dasharray="9 7" marker-end="url(#arrow)"/><text x="735" y="595" class="include">«include»</text>
+  <path d="M650 545L750 725" class="line" stroke-dasharray="9 7" marker-end="url(#arrow)"/><text x="650" y="665" class="include">«include»</text>
+  <path d="M655 535L865 850" class="line" stroke-dasharray="9 7" marker-end="url(#arrow)"/><text x="770" y="820" class="include">«extend»</text>
+  <text x="800" y="1020" text-anchor="middle" class="small">Tracker quản lý metadata và danh sách nguồn; dữ liệu chunk được truyền trực tiếp giữa các peer.</text>
+</svg>

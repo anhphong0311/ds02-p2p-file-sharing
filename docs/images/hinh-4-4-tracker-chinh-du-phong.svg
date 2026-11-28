@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+  <defs>
+    <style>.title{font:700 38px 'Segoe UI',Arial;fill:#102a43}.head{font:700 25px 'Segoe UI',Arial;fill:#102a43}.text{font:600 20px 'Segoe UI',Arial;fill:#243b53}.small{font:18px 'Segoe UI',Arial;fill:#486581}.primary{fill:#edf7ff;stroke:#2374ab;stroke-width:4}.backup{fill:#f0fff4;stroke:#2f855a;stroke-width:4}.peer{fill:#fff;stroke:#0b5e8e;stroke-width:3}.sync{stroke:#7457c5;stroke-width:5;fill:none;stroke-dasharray:12 8}.active{stroke:#2374ab;stroke-width:5;fill:none}.fail{stroke:#c53030;stroke-width:5;fill:none;stroke-dasharray:12 8}</style>
+    <marker id="blue" markerWidth="11" markerHeight="11" refX="10" refY="4" orient="auto"><path d="M0,0 L11,4 L0,8 Z" fill="#2374ab"/></marker><marker id="green" markerWidth="11" markerHeight="11" refX="10" refY="4" orient="auto"><path d="M0,0 L11,4 L0,8 Z" fill="#2f855a"/></marker><marker id="purple" markerWidth="11" markerHeight="11" refX="10" refY="4" orient="auto"><path d="M0,0 L11,4 L0,8 Z" fill="#7457c5"/></marker>
+  </defs>
+  <rect width="1600" height="1050" fill="#fff"/><text x="800" y="62" text-anchor="middle" class="title">HÌNH 4.4 – TRACKER CHÍNH VÀ TRACKER DỰ PHÒNG</text>
+
+  <rect x="180" y="145" width="500" height="275" rx="28" class="primary"/><text x="430" y="195" text-anchor="middle" class="head">TRACKER 1 – CHÍNH</text><text x="430" y="230" text-anchor="middle" class="text">127.0.0.1:8000</text>
+  <g fill="#2374ab"><rect x="335" y="270" width="190" height="30" rx="8"/><rect x="335" y="315" width="190" height="30" rx="8"/><rect x="335" y="360" width="190" height="30" rx="8"/></g><circle cx="495" cy="285" r="7" fill="#9ae6b4"/><circle cx="495" cy="330" r="7" fill="#9ae6b4"/><circle cx="495" cy="375" r="7" fill="#9ae6b4"/>
+  <rect x="920" y="145" width="500" height="275" rx="28" class="backup"/><text x="1170" y="195" text-anchor="middle" class="head">TRACKER 2 – DỰ PHÒNG</text><text x="1170" y="230" text-anchor="middle" class="text">127.0.0.1:8001</text>
+  <g fill="#2f855a"><rect x="1075" y="270" width="190" height="30" rx="8"/><rect x="1075" y="315" width="190" height="30" rx="8"/><rect x="1075" y="360" width="190" height="30" rx="8"/></g><circle cx="1235" cy="285" r="7" fill="#fefcbf"/><circle cx="1235" cy="330" r="7" fill="#fefcbf"/><circle cx="1235" cy="375" r="7" fill="#fefcbf"/>
+
+  <path d="M680 275H910" class="sync" marker-end="url(#purple)"/><path d="M920 335H690" class="sync" marker-end="url(#purple)"/><text x="800" y="250" text-anchor="middle" class="text" fill="#7457c5">Đồng bộ trạng thái</text><text x="800" y="375" text-anchor="middle" class="small">peer · metadata · announce</text>
+
+  <rect x="490" y="650" width="620" height="230" rx="28" class="peer"/><text x="800" y="700" text-anchor="middle" class="head">PEER / TRACKER CLIENT</text><text x="800" y="745" text-anchor="middle" class="text">Danh sách URL ưu tiên</text><text x="800" y="780" text-anchor="middle" class="small">tracker1:8000 → tracker2:8001</text><text x="800" y="830" text-anchor="middle" class="small">Register · heartbeat · announce · query sources</text>
+  <path d="M650 650L480 430" class="active" marker-end="url(#blue)"/><text x="560" y="630" text-anchor="middle" class="text" fill="#2374ab">① Hoạt động bình thường</text>
+  <path d="M950 650L1120 430" stroke="#2f855a" stroke-width="5" fill="none" marker-end="url(#green)"/><text x="1080" y="545" class="text" fill="#2f855a">③ Failover</text>
+
+  <g transform="translate(430 485)"><circle cx="0" cy="0" r="45" fill="#fff1f2" stroke="#c53030" stroke-width="4"/><path d="M-20 -20L20 20M20 -20L-20 20" class="fail"/></g><text x="430" y="565" text-anchor="middle" class="text" fill="#c53030">② Tracker 1 mất kết nối</text>
+
+  <rect x="260" y="930" width="1080" height="70" rx="18" fill="#f7fafc" stroke="#9fb3c8" stroke-width="2"/><text x="800" y="960" text-anchor="middle" class="text">Khi Tracker 1 hoạt động lại: peer đăng ký lại và ghi TRACKER_BACK</text><text x="800" y="987" text-anchor="middle" class="small">Việc truyền chunk giữa các peer vẫn tiếp tục trong thời gian chuyển tracker.</text>
+</svg>

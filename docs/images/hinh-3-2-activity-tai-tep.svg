@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1850" viewBox="0 0 1400 1850">
+  <defs>
+    <style>.title{font:700 36px 'Segoe UI',Arial;fill:#102a43}.text{font:600 21px 'Segoe UI',Arial;fill:#102a43}.small{font:18px 'Segoe UI',Arial;fill:#486581}.action{fill:#edf7ff;stroke:#2374ab;stroke-width:3}.decision{fill:#fff7e6;stroke:#e07a12;stroke-width:3}.flow{stroke:#334e68;stroke-width:3;fill:none}.note{fill:#f0fff4;stroke:#2f855a;stroke-width:3}</style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 Z" fill="#334e68"/></marker>
+  </defs>
+  <rect width="1400" height="1850" fill="#fff"/><text x="700" y="55" text-anchor="middle" class="title">HÌNH 3.2 – ACTIVITY DIAGRAM QUÁ TRÌNH TẢI TỆP</text>
+  <circle cx="700" cy="105" r="24" fill="#102a43"/>
+  <path d="M700 129V165" class="flow" marker-end="url(#a)"/>
+  <g class="action"><rect x="445" y="170" width="510" height="70" rx="22"/><rect x="445" y="290" width="510" height="70" rx="22"/></g>
+  <text x="700" y="214" text-anchor="middle" class="text">Nhập tên tệp hoặc file_id</text><text x="700" y="334" text-anchor="middle" class="text">Leecher truy vấn tracker</text>
+  <path d="M700 240V285M700 360V400" class="flow" marker-end="url(#a)"/>
+  <polygon points="700,405 875,485 700,565 525,485" class="decision"/><text x="700" y="493" text-anchor="middle" class="text">Tìm thấy tệp?</text>
+  <path d="M525 485H270V545" class="flow" marker-end="url(#a)"/><text x="440" y="465" class="small">Không</text>
+  <rect x="90" y="550" width="360" height="70" rx="22" class="action"/><text x="270" y="594" text-anchor="middle" class="text">Thông báo không tìm thấy</text>
+  <path d="M700 565V615" class="flow" marker-end="url(#a)"/><text x="725" y="595" class="small">Có</text>
+  <rect x="420" y="620" width="560" height="70" rx="22" class="action"/><text x="700" y="664" text-anchor="middle" class="text">Nhận metadata và danh sách peer</text>
+  <path d="M700 690V730" class="flow" marker-end="url(#a)"/>
+  <rect x="420" y="735" width="560" height="70" rx="22" class="action"/><text x="700" y="779" text-anchor="middle" class="text">Khôi phục trạng thái và chunk đã có</text>
+  <path d="M700 805V845" class="flow" marker-end="url(#a)"/>
+  <rect x="420" y="850" width="560" height="70" rx="22" class="action"/><text x="700" y="894" text-anchor="middle" class="text">Chọn chunk thiếu theo rarest-first</text>
+  <path d="M700 920V960" class="flow" marker-end="url(#a)"/>
+  <rect x="420" y="965" width="560" height="70" rx="22" class="action"/><text x="700" y="1009" text-anchor="middle" class="text">Tải chunk song song từ nhiều peer</text>
+  <path d="M700 1035V1075" class="flow" marker-end="url(#a)"/>
+  <polygon points="700,1080 875,1160 700,1240 525,1160" class="decision"/><text x="700" y="1168" text-anchor="middle" class="text">Hash chunk hợp lệ?</text>
+  <path d="M525 1160H280V1100H415" class="flow" marker-end="url(#a)"/><text x="430" y="1140" class="small">Không: loại bỏ và tải lại</text>
+  <path d="M700 1240V1280" class="flow" marker-end="url(#a)"/><text x="725" y="1265" class="small">Có</text>
+  <rect x="420" y="1285" width="560" height="70" rx="22" class="note"/><text x="700" y="1329" text-anchor="middle" class="text">Lưu chunk và announce với tracker</text>
+  <path d="M700 1355V1395" class="flow" marker-end="url(#a)"/>
+  <polygon points="700,1400 875,1480 700,1560 525,1480" class="decision"/><text x="700" y="1488" text-anchor="middle" class="text">Đã đủ chunk?</text>
+  <path d="M525 1480H350V885H415" class="flow" marker-end="url(#a)"/><text x="370" y="1455" class="small">Chưa</text>
+  <path d="M700 1560V1600" class="flow" marker-end="url(#a)"/><text x="725" y="1588" class="small">Đủ</text>
+  <rect x="420" y="1605" width="560" height="70" rx="22" class="action"/><text x="700" y="1649" text-anchor="middle" class="text">Ghép tệp và kiểm tra SHA-256 toàn tệp</text>
+  <path d="M700 1675V1715" class="flow" marker-end="url(#a)"/>
+  <rect x="420" y="1720" width="560" height="70" rx="22" class="note"/><text x="700" y="1764" text-anchor="middle" class="text">Hoàn tất – Leecher trở thành seeder</text>
+  <path d="M700 1790V1810" class="flow"/><circle cx="700" cy="1820" r="24" fill="#fff" stroke="#102a43" stroke-width="4"/><circle cx="700" cy="1820" r="15" fill="#102a43"/>
+  <path d="M270 620V1820H670" class="flow" marker-end="url(#a)"/>
+</svg>

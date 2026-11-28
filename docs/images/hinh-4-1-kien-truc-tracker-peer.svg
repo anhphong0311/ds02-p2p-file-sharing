@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+  <defs>
+    <style>.title{font:700 38px 'Segoe UI',Arial;fill:#102a43}.head{font:700 25px 'Segoe UI',Arial;fill:#102a43}.text{font:600 20px 'Segoe UI',Arial;fill:#243b53}.small{font:18px 'Segoe UI',Arial;fill:#486581}.tracker{fill:#fff7e6;stroke:#e07a12;stroke-width:4}.peer{fill:#edf7ff;stroke:#2374ab;stroke-width:4}.store{fill:#f0fff4;stroke:#2f855a;stroke-width:3}.control{stroke:#e07a12;stroke-width:4;fill:none;stroke-dasharray:12 8}.data{stroke:#2374ab;stroke-width:6;fill:none}.thin{stroke:#627d98;stroke-width:3;fill:none}</style>
+    <marker id="orange" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0,0 L12,4 L0,8 Z" fill="#e07a12"/></marker>
+    <marker id="blue" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0,0 L12,4 L0,8 Z" fill="#2374ab"/></marker>
+  </defs>
+  <rect width="1600" height="1050" fill="#fff"/><text x="800" y="62" text-anchor="middle" class="title">HÌNH 4.1 – KIẾN TRÚC TỔNG THỂ TRACKER–PEER</text>
+  <rect x="485" y="120" width="630" height="250" rx="28" class="tracker"/><text x="800" y="165" text-anchor="middle" class="head">TRACKER – CONTROL PLANE</text>
+  <g class="store"><rect x="535" y="205" width="240" height="105" rx="18"/><rect x="825" y="205" width="240" height="105" rx="18"/></g>
+  <text x="655" y="245" text-anchor="middle" class="text">Quản lý peer</text><text x="655" y="278" text-anchor="middle" class="small">IP, port, heartbeat</text>
+  <text x="945" y="245" text-anchor="middle" class="text">Quản lý tệp</text><text x="945" y="278" text-anchor="middle" class="small">metadata, chunk map</text>
+  <text x="800" y="342" text-anchor="middle" class="small">HTTP API · xác thực token/HMAC · không truyền nội dung tệp</text>
+
+  <!-- Peers -->
+  <g class="peer"><rect x="90" y="610" width="390" height="285" rx="28"/><rect x="605" y="610" width="390" height="285" rx="28"/><rect x="1120" y="610" width="390" height="285" rx="28"/></g>
+  <text x="285" y="655" text-anchor="middle" class="head">peerA – SEEDER</text><text x="800" y="655" text-anchor="middle" class="head">peerC – LEECHER/SEEDER</text><text x="1315" y="655" text-anchor="middle" class="head">peerB – SEEDER</text>
+  <g class="store"><rect x="135" y="700" width="300" height="120" rx="18"/><rect x="650" y="700" width="300" height="120" rx="18"/><rect x="1165" y="700" width="300" height="120" rx="18"/></g>
+  <text x="285" y="742" text-anchor="middle" class="text">Uploader TCP :7001</text><text x="285" y="780" text-anchor="middle" class="small">Có đầy đủ chunk</text>
+  <text x="800" y="738" text-anchor="middle" class="text">Downloader + Uploader</text><text x="800" y="772" text-anchor="middle" class="small">Tải, kiểm tra, lưu và chia sẻ chunk</text>
+  <text x="1315" y="742" text-anchor="middle" class="text">Uploader TCP :7002</text><text x="1315" y="780" text-anchor="middle" class="small">Có đầy đủ chunk</text>
+  <text x="285" y="860" text-anchor="middle" class="small">Storage · SHA-256 · structured log</text><text x="800" y="860" text-anchor="middle" class="small">Storage/resume · rarest-first · pipeline</text><text x="1315" y="860" text-anchor="middle" class="small">Storage · SHA-256 · structured log</text>
+
+  <!-- Control paths -->
+  <path d="M585 370L330 600" class="control" marker-end="url(#orange)"/><path d="M800 370V595" class="control" marker-end="url(#orange)"/><path d="M1015 370L1270 600" class="control" marker-end="url(#orange)"/>
+  <text x="380" y="455" class="small" fill="#b45309">register · heartbeat · announce</text><text x="835" y="480" class="small" fill="#b45309">query metadata/sources</text>
+  <!-- Data paths -->
+  <path d="M480 745H635" class="data" marker-end="url(#blue)"/><path d="M1120 785H965" class="data" marker-end="url(#blue)"/>
+  <text x="557" y="718" text-anchor="middle" class="text" fill="#2374ab">CHUNK</text><text x="1042" y="835" text-anchor="middle" class="text" fill="#2374ab">CHUNK</text>
+
+  <rect x="225" y="940" width="1150" height="70" rx="18" fill="#f7fafc" stroke="#9fb3c8" stroke-width="2"/>
+  <line x1="280" y1="975" x2="390" y2="975" class="control"/><text x="415" y="982" class="small">Kênh điều khiển qua Tracker</text><line x1="790" y1="975" x2="900" y2="975" class="data"/><text x="925" y="982" class="small">Kênh dữ liệu trực tiếp Peer-to-Peer</text>
+</svg>

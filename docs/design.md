@@ -169,6 +169,23 @@ Danh sách chunk trên tracker là **bản sao có độ trễ** (eventual consi
 | Tracker restart | Peer gặp lỗi kết nối (`TRACKER_DOWN`), sau đó heartbeat bị trả 404 | Metadata nạp lại từ `state.json`. Peer tự đăng ký và announce lại | `test_tracker_restart_recovers` |
 | Peer quá tải | Nhận `BUSY` | Giãn cách 0.3s rồi chọn peer khác | – |
 | Tracker tạm mất | `TrackerUnavailable` | Peer tiếp tục upload, dùng danh sách peer cũ, retry có backoff | – |
+| Một tracker nhân bản chết | Lỗi kết nối tới tracker đó (`TRACKER_FAILOVER`) | Đọc và ghi chuyển sang tracker còn sống. Tracker chết bị bỏ qua 5s rồi thử lại | `test_download_survives_tracker_crash` |
+| Tracker nhân bản sống lại | Kết nối lại được (`TRACKER_BACK`), heartbeat bị trả 404 | Peer đăng ký và announce lại lên tracker đó | `test_restarted_tracker_is_resynced` |
+
+### 8.1 Nhân bản tracker (replicated tracker)
+
+Chạy ≥2 tracker ngang hàng (ví dụ `TRACKER_URL=http://a:8000,http://b:8001`). Các tracker không nói chuyện trực tiếp với nhau. **Peer là bên nhân bản trạng thái** (client-driven replication), cài đặt trong `MultiTrackerClient` (`src/peer/tracker_client.py`):
+
+| Thao tác | Cách làm |
+|---|---|
+| Ghi (`register`, `heartbeat`, `announce`, `add_file`) | Gửi tới **mọi** tracker đang sống. Thành công nếu ≥1 tracker nhận |
+| Đọc (`get_peers`, `get_file`, `verify`) | Hỏi tracker ưu tiên (tracker trả lời thành công gần nhất). Lỗi kết nối thì chuyển sang tracker kế tiếp |
+| Tracker không liên lạc được | Bị tạm bỏ qua 5s (`DOWN_COOLDOWN`), sau đó heartbeat thử lại |
+| Tracker sống lại nhưng mất trạng thái | Trả 404 `UNKNOWN_PEER` hoặc `UNKNOWN_FILE`, peer đăng ký lại, đăng ký lại file và announce lại |
+
+- Mọi tracker dùng chung `TRACKER_SECRET`, nên token do tracker nào cấp cũng hợp lệ ở tracker khác. Uploader xác thực token qua bất kỳ tracker nào còn sống.
+- **Nhất quán**: eventual consistency. Các tracker có thể lệch nhau trong thời gian ngắn (ví dụ trong lúc một tracker vừa khởi động lại), nhưng sẽ hội tụ sau một chu kỳ heartbeat và announce. Downloader chịu được thông tin cũ (mục 4).
+- **Đánh đổi**: so với nhân bản chủ–tớ (primary–backup), cách này không cần bầu chọn leader và không cần giao thức đồng bộ giữa các tracker. Đổi lại, mỗi lần ghi tốn N request (N = số tracker).
 
 ## 9. Bảo mật
 
@@ -183,12 +200,20 @@ Danh sách chunk trên tracker là **bản sao có độ trễ** (eventual consi
 | Giới hạn kích thước | Header TCP ≤ 64 KB, payload ≤ chunk_size, body HTTP ≤ `MAX_BODY`, file ≤ 4 GB, ≤ 65536 chunk |
 | Toàn vẹn dữ liệu | SHA-256 từng chunk và cả file |
 | Ghi log | Mọi lần đăng ký, từ chối, announce, gửi/nhận chunk, cấm peer, lỗi |
+| **Mã hóa đường truyền** | TLS hai chiều (mutual TLS, TLS ≥ 1.2) cho cả peer–peer (TCP) và peer–tracker (HTTPS), bật bằng `TLS_ENABLED=1` (mục 9.1) |
 
-**Hạn chế**: chưa mã hóa đường truyền (TLS). Có thể bổ sung bằng `ssl.wrap_socket` cho TCP và HTTPS cho tracker (xem mục 10).
+### 9.1 TLS hai chiều (`src/common/tls.py`)
+
+- Nhóm tự tạo một **CA riêng** bằng `python scripts/gen_certs.py`. Mọi node dùng chứng chỉ do CA này ký. Thư mục `certs/` được chép sang mọi máy và **không commit** lên GitHub.
+- **Cả hai phía đều phải trình chứng chỉ** của CA nhóm (`verify_mode = CERT_REQUIRED` ở server). Máy lạ, hay máy có chứng chỉ của CA khác, không bắt tay được.
+- Kẻ nghe lén trên mạng không đọc được nội dung chunk, token hay `JOIN_KEY`.
+- **Không kiểm tra hostname**, vì peer được gọi bằng IP có thể thay đổi. Danh tính từng peer vẫn được xác thực ở tầng ứng dụng bằng token do tracker ký. Hai lớp kết hợp: TLS xác nhận "là thành viên của nhóm", token xác nhận "là peer nào".
+- Uploader và tracker làm bước bắt tay TLS trong luồng xử lý riêng của từng kết nối, nên một client chậm không làm nghẽn việc nhận kết nối mới. Bắt tay thất bại được ghi log (`UPLOAD_TLS_FAILED`, `TLS_HANDSHAKE_FAILED`).
 
 ## 10. Giới hạn và hướng phát triển
 
-- **Tracker là điểm lỗi đơn lẻ (SPOF)** cho việc khám phá peer và xác thực token. Khi tracker chết, các kết nối đang mở vẫn tải tiếp được, nhưng peer mới không vào được mạng. Hướng phát triển: nhân bản tracker, hoặc dùng DHT (Kademlia).
+- **Tracker**: khi chạy 1 tracker thì đó là điểm lỗi đơn lẻ (SPOF). Nhân bản tracker (mục 8.1) loại bỏ SPOF này, nhưng danh sách tracker vẫn phải cấu hình tĩnh. Hướng phát triển: tự khám phá tracker, hoặc thay hẳn bằng DHT (Kademlia).
 - Uploader xử lý các request trên một kết nối theo thứ tự (không song song trong cùng kết nối). Song song đến từ việc tải nhiều peer cùng lúc.
 - Mỗi lần announce gửi cả danh sách chunk. Có thể gửi bitfield nén hoặc chỉ gửi phần thay đổi.
-- Chưa có choking/tit-for-tat, magnet link, TLS.
+- Chưa có choking/tit-for-tat, magnet link.
+- TLS dùng chung một chứng chỉ cho mọi node của nhóm (đơn giản để triển khai). Có thể cấp chứng chỉ riêng cho từng node và dùng CRL để thu hồi chứng chỉ.

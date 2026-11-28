@@ -1,6 +1,6 @@
 # Kế hoạch kiểm thử và kết quả
 
-Chạy toàn bộ: `python -m pytest`. Có 36 test, trong đó test end-to-end chạy tracker và từng peer thành **tiến trình riêng** giao tiếp qua TCP/HTTP.
+Chạy toàn bộ: `python -m pytest`. Có 46 test, trong đó test end-to-end chạy tracker và từng peer thành **tiến trình riêng** giao tiếp qua TCP/HTTP.
 
 Đề yêu cầu tối thiểu: 8 test chức năng, 2 test đồng thời, 2 test lỗi và phục hồi, 2 test bảo mật, 1 thí nghiệm hiệu năng.
 
@@ -100,5 +100,25 @@ Lệnh: `python scripts/bench_pipeline.py --mb 16 --chunk-kb <32|16> --seeders 2
 - Lợi ích càng lớn khi chunk càng nhỏ, vì chi phí bắt tay (TCP handshake, `HELLO`, xác thực token) chiếm tỉ trọng lớn hơn.
 - Trên mạng thật có độ trễ (RTT) cao hơn localhost, pipeline còn giúp nhiều hơn vì không phải chờ một vòng RTT cho mỗi chunk.
 - Uploader cũng nhẹ hơn: không phải tạo hàng nghìn luồng xử lý kết nối.
+
+## Tính năng nâng cao: nhân bản tracker (`tests/test_replication.py`)
+
+| Test | Loại | Nội dung |
+|---|---|---|
+| `test_read_fails_over_and_prefers_live_tracker` | Lỗi | Đọc chuyển sang tracker sống, sau đó ưu tiên tracker đó |
+| `test_write_needs_one_live_tracker` | Lỗi | Ghi thành công khi còn ≥1 tracker sống, báo lỗi khi tất cả đều chết |
+| `test_write_reports_logical_error_from_any_tracker` | Lỗi | Tracker vừa restart trả `UNKNOWN_PEER`, lỗi được báo lên để peer đăng ký lại |
+| `test_peer_state_is_replicated_to_all_trackers` | Chức năng | Đăng ký, metadata và announce có mặt trên cả 2 tracker |
+| `test_download_survives_tracker_crash` | Lỗi | **Kill tracker chính khi đang tải**: tải vẫn xong, peer mới vẫn vào mạng được |
+| `test_restarted_tracker_is_resynced` | Phục hồi | Tracker chết rồi sống lại được peer đồng bộ lại trạng thái |
+
+## Tính năng nâng cao: TLS hai chiều (`tests/test_tls.py`)
+
+| Test | Loại | Nội dung |
+|---|---|---|
+| `test_tls_roundtrip_with_group_ca` | Chức năng | Hai node cùng CA bắt tay thành công |
+| `test_tls_rejects_certificate_from_other_ca` | Bảo mật | Chứng chỉ của CA khác bị từ chối ở cả hai chiều |
+| `test_tls_requires_client_certificate` | Bảo mật | Client không có chứng chỉ bị từ chối (mutual TLS) |
+| `test_download_over_tls_and_plaintext_rejected` | Bảo mật | Tải qua TLS thành công. HTTP thường tới tracker và TCP thường tới uploader đều bị từ chối và ghi log |
 
 Gợi ý mở rộng khi viết báo cáo: chạy trên nhiều máy thật trong LAN, đo CPU/RAM bằng Task Manager hoặc `docker stats`, và đo thời gian phát hiện peer chết (khoảng `PEER_TIMEOUT` + 1s).

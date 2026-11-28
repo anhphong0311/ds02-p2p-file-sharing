@@ -16,7 +16,14 @@ Mở sẵn một cửa sổ chạy `tail -f logs/<node>.log` (hoặc `Get-Conten
 | + | Resume | Nhấn Ctrl+C khi peerC đang tải, chạy lại cùng lệnh | `STORE_RESUMED have=57`, `DOWNLOAD_START already_have=57` |
 | + | Tracker restart | Ctrl+C tracker rồi chạy lại | peer: `TRACKER_DOWN`, sau đó `HEARTBEAT_REJECTED`, `REGISTERED`; tracker: `STATE_RESTORED files=1` |
 | + | Bảo mật | Chạy peer với `JOIN_KEY` sai | tracker: `REGISTER_REJECTED reason=bad_join_key` |
+| + | Nhân bản tracker | Chạy demo với `-TwoTrackers`, sau đó `fault_inject.ps1 kill-tracker` khi peerC đang tải | peer: `TRACKER_FAILOVER down=http://127.0.0.1:8000`; peerC vẫn `DOWNLOAD_COMPLETE`. Chạy `start-tracker`, peer: `TRACKER_BACK`; tracker: `PEER_REGISTERED` lại |
+| + | TLS | Chạy demo với `-Tls` | `PEER_START ... tls=True`. Mở `https://127.0.0.1:8000/api/health` bằng trình duyệt: bị từ chối vì không có chứng chỉ, tracker ghi `TLS_HANDSHAKE_FAILED` |
 
-**Phân vai khi demo** (mọi thành viên đều phải tham gia): TV1 trình bày tracker và discovery (bước 1), TV2 trình bày tải song song và lỗi (bước 2, 4–6), TV3 trình bày upload khi đang tải, resume, hiệu năng (bước 3, 7, +).
+Lệnh demo đầy đủ: `powershell -ExecutionPolicy Bypass -File scripts\demo_local.ps1 -TwoTrackers -Tls`
 
-Đặt `--upload-delay 0.05` cho seeder để quá trình tải kéo dài vài giây, đủ thời gian thao tác.
+**Phân vai khi demo** (mọi thành viên đều phải tham gia):
+- **Phong**: kiến trúc, tải song song (bước 2), dừng nguồn và chuyển nguồn (4–5), chunk hỏng (6), resume, kết quả benchmark pipeline.
+- **Khánh**: tracker và discovery (bước 1), tracker restart, `JOIN_KEY` sai, nhân bản tracker.
+- **Sơn**: tạo metadata (bước 1), upload khi đang tải (bước 3), kiểm tra hash cuối (bước 7), TLS.
+
+Script demo đặt sẵn `--upload-delay 0.3` cho seeder (file 30 MB tải trong khoảng 18 giây) để có đủ thời gian chèn lỗi. Đổi bằng tham số `-Delay`.
