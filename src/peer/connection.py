@@ -42,9 +42,14 @@ class PeerConnection:
         self.requests_sent = 0
 
         self._sock = socket.create_connection((host, port), timeout=connect_timeout)
+        if ssl_context is not None:
+            # Mã hóa TLS hai chiều; danh tính không kiểm theo hostname (peer gọi bằng IP đổi liên tục).
+            try:
+                self._sock = ssl_context.wrap_socket(self._sock, server_hostname=None)
+            except BaseException:
+                self._sock.close()
+                raise
         try:
-            if ssl_context is not None:
-                self._sock = ssl_context.wrap_socket(self._sock)  # bắt tay TLS trước HELLO
             self._sock.settimeout(request_timeout)
             P.send_msg(self._sock, {"type": P.HELLO, "peer_id": my_peer_id, "token": token})
             resp, _ = P.recv_msg(self._sock, max_payload=0)

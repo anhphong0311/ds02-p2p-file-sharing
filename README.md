@@ -104,6 +104,14 @@ powershell -ExecutionPolicy Bypass -File scripts\web_demo.ps1
 ```
 Mở `http://127.0.0.1:8088` để khởi động cụm, theo dõi tiến độ chunk, trạng thái node, SHA-256, log trực tiếp và chạy các kịch bản lỗi. Dashboard chỉ là lớp điều khiển local; dữ liệu file vẫn truyền trực tiếp giữa các peer, không đi qua tracker hay web server.
 
+**Dashboard web demo trên Windows:**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\web_demo.ps1
+```
+
+Mở `http://127.0.0.1:8088` để khởi động cụm, theo dõi tiến độ chunk, trạng thái node, SHA-256, structured log và chạy các kịch bản lỗi. Dashboard chỉ là lớp điều khiển local; dữ liệu file vẫn truyền trực tiếp giữa các peer, không đi qua tracker hay web server.
+
 **Tham số chèn lỗi của peer:**
 
 | Tham số | Tác dụng |

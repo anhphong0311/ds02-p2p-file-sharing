@@ -148,3 +148,5 @@ def test_bad_join_key_and_unauthenticated_peer(cluster, sample):
         resp, _ = P.recv_msg(s, max_payload=0)
     assert resp == {"type": P.ERROR, "code": P.E_AUTH, "size": 0}
     cluster.wait_for("seed", "event=UPLOAD_AUTH_FAILED claimed=evil")
+
+
