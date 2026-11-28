@@ -170,11 +170,11 @@ Các sự kiện chính:
 
 Nhóm 7 – Đề tài DS02
 
-| Thành viên | MSSV | Vai trò | Phụ trách | File chính | Báo cáo |
-|---|---|---|---|---|---|
-| Trần Anh Phong | B23DCCE077 | **Trưởng nhóm** | Downloader (tải song song, rarest-first, retry, chuyển nguồn), lưu trữ và resume, PeerNode, giao thức P2P; nâng cao: kết nối TCP lâu dài + pipeline; quản lý repo | `src/peer/downloader.py`, `src/peer/connection.py`, `src/peer/storage.py`, `src/peer/node.py`, `src/common/protocol.py` | Chương 6, 7, 10, 11, 15 |
-| Lỗ Quốc Khánh | B23DCCE050 | Thành viên | Tracker (API, heartbeat, announce, phát hiện peer offline), xác thực token, tracker client; nâng cao: nhân bản tracker | `src/tracker/`, `src/common/auth.py`, `src/peer/tracker_client.py` | Chương 9, 12 |
-| Nguyễn Thanh Sơn | B23DCCE080 | Thành viên | Uploader, metadata, CLI, Docker, script, benchmark; nâng cao: mã hóa TLS | `src/peer/uploader.py`, `src/common/metadata.py`, `src/peer/main.py`, `deploy/`, `scripts/` | Chương 1–5, 8, 13, 14, 16–19; ghép báo cáo, slide |
+| Thành viên | MSSV | Vai trò | Phụ trách | File chính | Nội dung báo cáo phụ trách | Mức độ đóng góp |
+|---|---|---|---|---|---|---:|
+| Trần Anh Phong | B23DCCE077 | **Trưởng nhóm** | Downloader (tải song song, rarest-first, retry, chuyển nguồn), FileStore và resume, PeerNode, giao thức P2P; kết nối TCP lâu dài + pipeline; tích hợp hệ thống và quản lý repository | `src/peer/downloader.py`, `src/peer/connection.py`, `src/peer/storage.py`, `src/peer/node.py`, `src/common/protocol.py`, `scripts/bench_pipeline.py` | Kiến trúc peer, thiết kế Downloader và FileStore, giao thức P2P, xử lý lỗi và phục hồi, tích hợp, kiểm thử và đánh giá pipeline trong Chương 4–8 | **40%** |
+| Lỗ Quốc Khánh | B23DCCE050 | Thành viên | Tracker API, heartbeat, announce, phát hiện peer offline, xác thực token, tracker client; nhân bản và chuyển đổi tracker | `src/tracker/`, `src/common/auth.py`, `src/peer/tracker_client.py` | Thiết kế Tracker, định danh và khám phá peer, xác thực, heartbeat, quản lý trạng thái, tracker dự phòng và các kiểm thử liên quan trong Chương 4–8 | **30%** |
+| Nguyễn Thanh Sơn | B23DCCE080 | Thành viên | Uploader, metadata, CLI, Docker, các script demo và benchmark; mã hóa TLS; hỗ trợ tổng hợp báo cáo và slide | `src/peer/uploader.py`, `src/common/metadata.py`, `src/common/tls.py`, `src/peer/main.py`, `deploy/`, `scripts/` (trừ `bench_pipeline.py`) | Cơ sở lý thuyết và yêu cầu hệ thống, thiết kế metadata và Uploader, TLS, triển khai Docker, hướng dẫn chạy, benchmark; tổng hợp Chương 1–9 và slide | **30%** |
 
 ## Tài liệu tham khảo
 
