@@ -1,6 +1,6 @@
 # Thiết kế hệ thống – DS02: Chia sẻ file P2P mô phỏng BitTorrent
 
-> Tài liệu này là nguồn để viết các chương 5–12 của `docs/report.pdf`.
+> Tài liệu này là nguồn để viết các chương 5–12 của `report.pdf`.
 
 ## 1. Kiến trúc tổng quan
 

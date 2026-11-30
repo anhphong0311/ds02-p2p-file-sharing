@@ -43,7 +43,8 @@ src/peer/      storage, uploader, downloader, node, CLI (main.py)
 tests/         unit test + test tích hợp nhiều tiến trình
 scripts/       tạo file mẫu, demo, chèn lỗi, benchmark
 deploy/        Dockerfile, docker-compose.yml
-docs/          thiết kế, kế hoạch test, kịch bản demo, report.pdf, slides.pdf
+docs/          thiết kế, kế hoạch test, kịch bản demo, slides.pdf
+report.pdf     báo cáo tổng hợp cuối kỳ
 ```
 
 ## Yêu cầu môi trường
